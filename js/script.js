@@ -130,7 +130,7 @@ function convertToTwelveHours(time) {
 
 //Converts the wind direction unit from degrees to named directions. 
 function convertToDirection(deg) {
-    let dir = Math.round((deg) / 45) //Shift it left by 22.5 to make it so the boundaries between direction shifts aren't in awkward positions.
+    let dir = Math.round((deg) / 45)
     switch (dir) {
         case 0:
             return "North";
@@ -156,12 +156,12 @@ function convertToDirection(deg) {
 //Retrieves the client IP address's approximate location via the IPGeo API.
 async function fetchIPGeo() {
     try {
-        let ip = await fetch(api_ip);
+        let ip = await fetch(api_ip); //Grab it.
         if (!ip.ok) {
             return null;
         }
         let realip = await ip.json();
-        location_name = realip.city + ", " + realip.regionName + ", " + realip.country;
+        location_name = realip.city + ", " + realip.regionName + ", " + realip.country; //Set up the location.
         return [realip.lat,realip.lon];
     } catch (err) {
         return null
@@ -193,8 +193,7 @@ async function fetchWeatherData() {
 //This is what is called when the page is loaded and when you hit the refresh button.
 //If fetching fails, it will display an error notification to the user and fill the widgets with placeholder info.
 async function updateWeather() {
-
-    if (debounce) {
+    if (debounce) { //Avoid overwhelming the APIs, I'd rather not get rate limited.
         if (notification_timeout != null)
             clearTimeout(notification_timeout);
         notification_area.classList.remove("invisible");
