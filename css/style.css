@@ -1,0 +1,240 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    text-align: center;
+    align-content: center;
+    margin: 0px; 
+    font-size: 18px;
+    background-color: rgb(71, 111, 163);
+    color: rgb(255, 255, 255);
+}
+
+h1,h2,h3 {
+    font-family: Tahoma, Verdana, sans-serif;
+    color: rgb(255,255,255);
+    text-shadow: 2px 2px 0px black;
+}
+
+#main {
+    justify-content: center;
+    margin: 80px auto;
+}
+
+button {
+    cursor: pointer;
+    border-radius: 10px;
+    border-style: solid;
+    height: 35px;
+    width: calc(fit-content() + 50px);
+    box-shadow: 2px 2px 3px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    font-weight: normal;
+}
+
+button:hover {
+    transform: translate(-4px, -2px);
+    box-shadow: 6px 6px 7px rgba(0,0,0,0.4);
+    font-weight:bold;
+}
+
+#show_hourly, #show_daily {
+    border-color: rgb(8, 104, 128);
+    background-image: linear-gradient(rgb(127, 204, 235),rgb(51, 166, 201));
+}
+
+#refresh {
+    border-color: rgb(8, 128, 8);
+    background-image: linear-gradient(rgb(127, 235, 127),rgb(51, 201, 51));
+}
+
+#debounce {
+    border-color: rgb(92, 92, 92);
+    background-image: linear-gradient(rgb(185, 185, 185),rgb(105, 105, 105));
+    cursor: not-allowed;
+}
+
+#debounce:hover {
+    transform: none;
+    box-shadow: 2px 2px 3px rgba(0,0,0,0.5);
+    font-weight: normal;
+}
+
+#notification {
+    margin: 20px auto 15px auto;
+    border-radius: 30px;
+    border-width: 5px;
+    border-style: solid;
+    color: black;
+    background-color: rgb(230, 230, 67);
+    border-color: rgb(148, 148, 29);
+    height: fit-content;
+    min-height: 30px;
+    width: 50%;
+}
+
+#buttonholder {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+    margin: auto;
+}
+
+#location, #time {
+    font-size: 13px;
+}
+
+.container {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    height: fit-content;
+    justify-content: center;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: 25% 25% 25%;
+    grid-template-rows: auto auto auto;
+    
+}
+
+#hourly {
+    grid-template-areas: "type temperature wind" "precipitation cloud" "xnone";
+}
+
+#daily {
+    grid-template-areas: "type temperature wind" "precipitation uv sun" "moon xnone xnone";
+}
+
+#credits {
+    width: 40%;
+    height: fit-content;
+    margin: 20px auto 10px auto;
+    border-radius: 40px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgb(8, 60, 128);
+    padding: 6px 8px;
+    background-image: linear-gradient(rgb(127, 174, 235),rgb(51, 116, 201));
+    box-shadow: 9px 9px 12px rgba(0,0,0,0.5);
+}
+
+.widget {
+    width: 95%;
+    height: fit-content;
+    min-height: 250px;
+    justify-content: center;
+    margin: auto;
+    border-radius: 40px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgb(8, 60, 128);
+    padding: 15px 10px;
+    background-image: linear-gradient(rgb(127, 174, 235),rgb(51, 116, 201));
+    box-shadow: 9px 9px 12px rgba(0,0,0,0.5);
+}
+
+/* in thinner screens, the grid displays switch from being 3 columns wide to 2 to avoid squishing anything too much.
+   also the notification/credits areas go from half-width to full-width, for the same reason */
+@media (max-width: 900px) {
+    #notification {
+        width: 95%;
+    }
+    #credits {
+        width: 95%;
+    }
+    #hourly {
+        grid-template-areas: "type temperature" "wind precipitation" "cloud pressure";
+        grid-template-columns: 47.5% 47.5%;
+        grid-template-rows: 25min 25vmin 25vmin 25vmin;
+    }
+    #daily {
+        grid-template-areas: "type temperature" "wind precipitation" "uv sun" "moon xnone";
+        grid-template-columns: 47.5% 47.5%;
+        grid-template-rows: 25vmin 25vmin 25vmin 25vmin;
+    }
+}
+
+#loading {
+    border: none;
+    background: none;
+    margin: auto;
+    align-content: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+@keyframes spin {
+    0% {rotate: 0deg;}
+    100% {rotate: 360deg;}
+}
+
+#spinner {
+    width: 60px;
+    height: 10px;
+    border: none;
+    margin: 40px auto;
+    background-color: black;
+    rotate: 0deg;
+    animation: spin 0.5s linear infinite;
+}
+
+.invisible {
+    display: none;
+}
+
+#title {
+    font-size: 48px;
+    color: rgb(255, 255, 255);
+    font-weight: bolder;
+    margin: 12px auto 4px auto;
+}
+
+/* WIDGET-SPECIFIC RULES BELOW */
+
+/* Specifically for the type widget, the emoji icon */
+#type_icon {
+    font-size: 100px;
+    margin: 10px auto;
+}
+
+/* For the wind widget, code makes it point in the direction of, well, the wind */
+#wind_direction {
+    width: 100px;
+    height: 100px;
+    margin: 0px auto;
+}
+
+/* rise and set time containers (they both need to be split) */
+#rise, #set {
+    margin: 6px auto;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Title text at top of widget */
+#widget_title {
+    margin: 6px auto;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Primary widget information that is long (weather name for example) */
+#widget_header {
+    margin: 10px auto;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Primary widget information that is short (single numbers like temperature) */
+#widget_data {
+    margin: 15px auto;
+    font-size: 40px;
+    font-weight: bolder;
+}
+
+/* Secondary widget information (temperature high/lows in hourly temp) */
+#widget_subtext {
+    margin: 2px auto;
+    font-size: 15px;
+    color: rgb(255, 255, 255);
+}

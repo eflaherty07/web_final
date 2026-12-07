@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1 id="title">Total Weather Tracker</h1>
+    <div id="notification" class="invisible"> <!--Notification area always exists, we just show/hide it when we need it-->
+
+    </div>
+    <div id="buttonholder">
+        <button id="show_hourly">Show Current</button>
+        <button id="show_daily">Show Daily</button>
+        <p id="location">
+            Your Location: N/A
+        </p>
+        <p id="time">
+            Last Updated: N/A
+        </p>
+        <button id="refresh">Refresh Data</button>
+    </div>
+    <div id="main">
+        <div id="loading" class="invisible">
+            <h3>Loading...</h3>
+            <div id="spinner"></div>
+        </div>
+        <!--The hourly and daily containers are filled procedurally by the script-->
+        <div id="hourly" class="container">
+            
+        </div>
+        <div id="daily" class="container invisible">
+
+        </div>
+    </div>
+    <div id="credits"> 
+        <a href="https://open-meteo.com/">
+	        Weather data provided by Open-Meteo.com
+        </a>
+    </div>
+    <script src="js/script.js"></script>
+</body>
