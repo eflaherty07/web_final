@@ -454,7 +454,7 @@ function initGrid() {
 }
 
 initGrid();
-//updateWeather();
+updateWeather();
 
 //Event listeners for user UI input.
 refresh.addEventListener("click",updateWeather);
